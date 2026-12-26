@@ -553,3 +553,60 @@ summary {
     font-size: 16px;
   }
 }
+
+#params select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #cbded9;
+  background: #f4faf8;
+  color: #086752;
+  padding: 9px;
+}
+#params label {
+  min-width: 0;
+}
+#params label[hidden] {
+  display: none;
+}
+#params:has(select) {
+  gap: 13px;
+}
+#markers span,
+#outcome {
+  position: absolute;
+  pointer-events: none;
+  font-size: 12px;
+  font-weight: 750;
+}
+#markers span {
+  transform: translate(-50%, -50%);
+  text-shadow: 0 1px 4px #071624;
+}
+#outcome {
+  left: 23px;
+  top: 66px;
+  color: #edfaff;
+  letter-spacing: 0.015em;
+}
+#view:has(#outcome:not([hidden])) #hint {
+  display: none;
+}
+@media (max-width: 570px) {
+  #outcome {
+    left: 12px;
+    top: 54px;
+    font-size: 11px;
+  }
+  #markers span {
+    font-size: 10px;
+  }
+  #legend {
+    flex-wrap: wrap;
+    right: 10px;
+    row-gap: 3px;
+  }
+  #params:has(select) {
+    gap: 10px;
+  }
+}

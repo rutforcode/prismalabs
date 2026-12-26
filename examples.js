@@ -1,5 +1,6 @@
 // Reference calculations always use the reset values.
 const examples = {
+  optics: "Place a 6 cm arrow 36 cm from a convex lens with f = 12 cm. Then 1/v = 1/12 − 1/36, so v = 18 cm. The image is 3 cm tall and inverted. Switch to a concave mirror and it forms 18 cm in front of the mirror.",
   helix:
     "At 1.4 T and 4 C/kg, ω = 4 × 1.4 = 5.6 rad/s. A transverse speed of 2.6 m/s gives r = 2.6 / 5.6 ≈ 0.464 m.",
   wire: "At 5 cm from a 5 A wire, B = 2 × 10⁻⁷ × 5 / 0.05 = 20 µT. Doubling the distance halves the field.",

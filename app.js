@@ -31,7 +31,10 @@ let current,
   zoom,
   last = 0,
   dirty = true;
-const num = (n) => Number((abs(n) < 1e-10 ? 0 : n).toPrecision(4)).toString(),
+const num = (n) =>
+    typeof n === "string"
+      ? n
+      : Number((abs(n) < 1e-10 ? 0 : n).toPrecision(4)).toString(),
   pad = (n) => String(n).padStart(2, "0");
 function displayLab() {
   index = Math.max(
@@ -56,8 +59,22 @@ function displayLab() {
     .join("");
   params = current.controls.map((c) => c[4]);
   $("params").replaceChildren();
-  current.controls.forEach(([label, min, max, step, v, unit], i) => {
+  current.controls.forEach(([label, min, max, step, v, unit, choices], i) => {
     const el = document.createElement("label");
+    if (choices) {
+      el.textContent = label;
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", label);
+      choices.forEach((item, j) => select.add(new Option(item, j)));
+      select.value = v;
+      select.onchange = () => {
+        params[i] = +select.value;
+        build(false);
+      };
+      el.append(select);
+      $("params").append(el);
+      return;
+    }
     el.innerHTML =
       '<span class="row">' +
       label +
@@ -85,8 +102,6 @@ function displayLab() {
   });
   $("example").textContent = examples[current.id];
   $("solution").open = false;
-  $("formula").textContent = current.formula;
-  $("note").textContent = current.note;
   build(true);
   home();
 }
@@ -94,6 +109,20 @@ function build(reset) {
   let fraction = reset ? 0 : time / sim.duration;
   clearScene();
   sim = current.build(params);
+  $("formula").textContent = sim.formula ?? current.formula;
+  $("note").textContent = sim.note ?? current.note;
+  $("outcome").hidden = !sim.outcome;
+  $("outcome").textContent = sim.outcome ?? "";
+  $("markers").replaceChildren();
+  for (const marker of sim.markers ?? []) {
+    marker.el = document.createElement("span");
+    marker.el.textContent = marker.name;
+    marker.el.style.color = marker.color;
+    $("markers").append(marker.el);
+  }
+  Array.from($("params").children).forEach((el, i) => {
+    el.hidden = sim.hidden?.includes(i) ?? false;
+  });
   time = sim.duration * fraction;
   dirty = true;
   $("values").innerHTML = sim
@@ -125,6 +154,21 @@ function refresh() {
   );
   camera.lookAt(0, 0, 0);
   camera.updateProjectionMatrix();
+  if (sim.markers) {
+    camera.updateMatrixWorld();
+    for (const { el, pos, offset } of sim.markers) {
+      const projected = pos.clone().project(camera);
+      const x = ((1 + projected.x) * canvas.clientWidth) / 2;
+      const y = ((1 - projected.y) * canvas.clientHeight) / 2 + offset;
+      el.hidden =
+        x < 20 ||
+        x > canvas.clientWidth - 20 ||
+        y < 76 ||
+        y > canvas.clientHeight - 47;
+      el.style.left = x + "px";
+      el.style.top = y + "px";
+    }
+  }
   const m = sim.frame(time);
   $("values")
     .querySelectorAll("b")
@@ -178,7 +222,22 @@ function list() {
   let group = "";
   $("list").replaceChildren();
   labs.forEach((l, i) => {
-    if (!(l.title + " " + l.group + " " + l.note).toLowerCase().includes(q))
+    if (
+      !(
+        l.title +
+        " " +
+        l.group +
+        " " +
+        l.note +
+        " " +
+        l.controls
+          .flat(2)
+          .filter((v) => typeof v === "string")
+          .join(" ")
+      )
+        .toLowerCase()
+        .includes(q)
+    )
       return;
     if (l.group !== group) {
       group = l.group;
@@ -213,12 +272,18 @@ $("export").onclick = () => {
       [
         current.id === "orbit" ? "Time (yr)" : "Time (s)",
         ...sim.frame(0).map(([name, _, u]) => name + " (" + u + ")"),
-        ...current.controls.map((c) => c[0] + " (" + c[5] + ")"),
+        ...current.controls.map((c) => c[0] + (c[5] ? " (" + c[5] + ")" : "")),
       ],
     ];
   for (let j = 0; j <= samples; j++) {
     const t = (j * sim.duration) / samples;
-    rows.push([t, ...sim.frame(t).map((m) => m[1]), ...params]);
+    rows.push([
+      t,
+      ...sim.frame(t).map((m) => m[1]),
+      ...params.map((v, i) =>
+        sim.hidden?.includes(i) ? "" : (current.controls[i][6]?.[v] ?? v),
+      ),
+    ]);
   }
   dirty = true;
   const a = document.createElement("a");

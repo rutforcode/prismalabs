@@ -19,11 +19,12 @@ for (const name of [
   "labs/mechanics",
   "labs/waves",
   "labs/optics",
+  "labs/bench",
 ])
   evaluate(file(name + ".js"));
 const labs = evaluate("labs");
 
-assert.equal(new Set(labs.map((l) => l.id)).size, 24);
+assert.equal(new Set(labs.map((l) => l.id)).size, 25);
 function create(lab, params) {
   evaluate("clearScene()");
   const s = lab.build(params ?? lab.controls.map((c) => c[4]));
@@ -89,6 +90,47 @@ near(read("mirror")[1], 5);
 near(read("slits")[0], 11 / 3);
 near(read("bragg")[2], 100);
 near(read("photoelectric", 0, [700, 3, 4])[1], 0);
+// Bench uses real-positive distance for both transmitted and reflected rays.
+const bench = labs.find((l) => l.id === "optics");
+assert.deepEqual(Array.from(read("optics")), [18, -0.5, -3]);
+near(read("optics", 0, [6, 0, 12, 36, 6, 0])[0], -36);
+near(read("optics", 0, [7, 0, 12, 36, 6, 0])[0], 18);
+near(read("optics", 0, [8, 0, 12, 36, 6, 0])[0], -9);
+near(read("optics", 0, [0, 0, 12, 8, 6, 0])[1], 3);
+near(read("optics", 0, [3, 0, 12, 36, 6, 0])[1], 0.25);
+assert.equal(read("optics", 0, [7, 1, 12, 12, 6, 0])[0], "∞");
+assert.equal(read("optics", 0, [6, 2, 12, 36, 6, 0])[0], "∞");
+near(
+  read("optics", 0, [3, 3, 12, 36, 6, 5])[2],
+  -12 * Math.tan((5 * Math.PI) / 180),
+);
+for (let element = 0; element < 9; element++) {
+  for (let source = 0; source < 4; source++) {
+    for (const distance of [8, 11, 12, 13, 36, 50]) {
+      const p = [element, source, 12, distance, 5, 6];
+
+      const { rays, v, dir, image } = evaluate(
+        "traceBench(" + JSON.stringify(p) + ")",
+      );
+      assert.equal(dir, element < 6 ? 1 : -1);
+      for (const ray of rays) {
+        if (source < 2) near(ray.y - distance * ray.incoming, 5);
+        if (image) {
+          near(ray.y + v * ray.outgoing, image.y);
+          near(image.x, dir * v);
+        } else near(ray.outgoing, rays[0].outgoing);
+      }
+      if (distance !== 8) continue;
+      create(bench, p).frame(1.75);
+      evaluate("root").traverse((o) => {
+        if (o.geometry)
+          assert.ok(
+            o.geometry.attributes.position.array.every(Number.isFinite),
+          );
+      });
+    }
+  }
+}
 console.log(
-  "24 labs passed examples, bounds, transforms and reference calculations.",
+  "25 labs passed examples, bounds, transforms and reference calculations.",
 );
