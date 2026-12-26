@@ -1,8 +1,14 @@
 # Electronics lab plan
 
-**Scope** — Undergraduate electronics, from the first closed circuit to a working digital counter. This is a roadmap. The proposed electronics experiments are not yet available.
+**Scope** — Undergraduate electronics, from the first closed circuit to a working digital counter. Release 1 is implemented. Releases 2–8 are planned.
 
-## How the lab would work
+## Release 1
+
+[Ohm’s law](https://prismalabs-iota.vercel.app/#ohm) · [Series](https://prismalabs-iota.vercel.app/#series) · [Parallel](https://prismalabs-iota.vercel.app/#parallel) · [Divider](https://prismalabs-iota.vercel.app/#divider) · [KCL](https://prismalabs-iota.vercel.app/#kcl) · [KVL](https://prismalabs-iota.vercel.app/#kvl)
+
+The starter board has nine labeled terminals. Its extra holes are decorative. Select a connection in the editor or tap a schematic gap. The voltage and current meter reads ideal steady-state values. Save stores a single setup in the current browser. See the [bench instructions](../README.md#shared-dc-circuit-bench).
+
+## Design goals
 
 Start from a guided experiment or an empty breadboard. Place parts, connect terminals, set component values and attach probes. Switch between a 3D breadboard and its schematic without changing connections. Use the schematic on small screens, with tap-to-connect wiring, undo and redo. Preserve existing physics lab links.
 

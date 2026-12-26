@@ -57,6 +57,7 @@ function displayLab() {
         "</span>",
     )
     .join("");
+  circuitUI.start(current.lesson);
   params = current.controls.map((c) => c[4]);
   $("params").replaceChildren();
   current.controls.forEach(([label, min, max, step, v, unit, choices], i) => {
@@ -108,7 +109,8 @@ function displayLab() {
 function build(reset) {
   let fraction = reset ? 0 : time / sim.duration;
   clearScene();
-  sim = current.build(params);
+  sim = current.build(params, circuitUI.state);
+  if (current.lesson) circuitUI.draw(sim);
   $("formula").textContent = sim.formula ?? current.formula;
   $("note").textContent = sim.note ?? current.note;
   $("outcome").hidden = !sim.outcome;
@@ -176,7 +178,8 @@ function refresh() {
   $("time").value = (10000 * time) / sim.duration;
   $("clock").textContent =
     time.toFixed(2) + (current.id === "orbit" ? " yr" : " s");
-  renderer.render(scene, camera);
+  if (current.lesson && !circuitUI.state.board) circuitUI.animate(time);
+  else renderer.render(scene, camera);
   dirty = false;
 }
 function tick(now) {
@@ -267,6 +270,7 @@ $("browse").onclick = () => {
 $("search").oninput = list;
 $("close").onclick = () => $("library").close();
 $("export").onclick = () => {
+  if (current.lesson) return downloadCSV(circuitUI.csv());
   const samples = 120,
     rows = [
       [
@@ -286,6 +290,9 @@ $("export").onclick = () => {
     ]);
   }
   dirty = true;
+  downloadCSV(rows);
+};
+function downloadCSV(rows) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
     new Blob(["\uFEFF" + rows.map((r) => r.join(",")).join("\r\n")], {
@@ -295,7 +302,7 @@ $("export").onclick = () => {
   a.download = current.id + ".csv";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-};
+}
 const touches = new Map();
 function stretch(v) {
   zoom = Math.max(0.55, Math.min(3.8, zoom * v));
@@ -351,6 +358,7 @@ $("view").onkeydown = (e) => {
   dirty = true;
 };
 new ResizeObserver(() => {
+  $("dcDiagram").style.maxWidth = $("view").clientHeight * 1.33 + "px";
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
   dirty = true;
 }).observe(canvas);

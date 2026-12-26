@@ -20,11 +20,13 @@ for (const name of [
   "labs/waves",
   "labs/optics",
   "labs/bench",
+  "labs/dc",
+  "labs/electronics",
 ])
   evaluate(file(name + ".js"));
 const labs = evaluate("labs");
 
-assert.equal(new Set(labs.map((l) => l.id)).size, 25);
+assert.equal(new Set(labs.map((l) => l.id)).size, 31);
 function create(lab, params) {
   evaluate("clearScene()");
   const s = lab.build(params ?? lab.controls.map((c) => c[4]));
@@ -132,5 +134,5 @@ for (let element = 0; element < 9; element++) {
   }
 }
 console.log(
-  "25 labs passed examples, bounds, transforms and reference calculations.",
+  "31 labs passed examples, bounds, transforms and reference calculations.",
 );

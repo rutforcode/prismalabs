@@ -1,0 +1,295 @@
+#dcTools[hidden],
+#dcInspector[hidden],
+#dcData[hidden],
+#dcInspector [hidden],
+.dc #params,
+.dc #hint,
+.dc.schematic #home,
+.dc.schematic #grid,
+.dc.schematic #markers,
+.dc.schematic #legend {
+  display: none;
+}
+.dc .intro {
+  margin: 22px 0 17px;
+}
+.dc .work {
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 30%);
+}
+.dcRow,
+.dcTabs,
+.dcActions,
+#dcSwitches {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dcRow {
+  justify-content: space-between;
+}
+.dcTabs {
+  border-radius: 13px;
+  background: #e2ece9;
+  padding: 4px;
+}
+.dc.schematic canvas {
+  visibility: hidden;
+}
+#wireDC[hidden] {
+  display: none;
+}
+#wireDC[aria-pressed="true"],
+.dcTabs button[aria-pressed="true"] {
+  background: #116c59;
+  color: white;
+  box-shadow: 0 2px 5px #164f4322;
+}
+.dcActions button {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 8px 12px;
+}
+.dcActions button:hover {
+  border-color: var(--green);
+}
+.dc button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#dcNotice {
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #36625a;
+  padding: 12px 2px;
+}
+#dcNotice.warning {
+  color: #9a411b;
+}
+#dcDiagram {
+  position: absolute;
+  top: 53%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 600/390;
+}
+.dc #view {
+  min-height: 420px;
+}
+.dc.schematic #view {
+  background:
+    radial-gradient(#9ab8cc24 1px, transparent 1.5px) center/20px 20px,
+    radial-gradient(ellipse at 45% 48%, #16394c, #0a1f31 79%);
+}
+.dc.schematic .toolbar {
+  padding: 12px 18px;
+}
+#dcDiagram svg {
+  display: block;
+  width: 100%;
+  font:
+    700 19px Manrope,
+    system-ui;
+  text-anchor: middle;
+}
+#dcDiagram button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  padding: 0;
+}
+#dcDiagram button:hover,
+#dcDiagram button:focus-visible {
+  background: #b6fff11a;
+  outline: 2px solid #98f6de;
+}
+.dc aside {
+  padding: 20px 22px;
+  gap: 14px;
+}
+.dc aside .equation {
+  padding-top: 14px;
+}
+.dc aside .equation strong {
+  font-size: 20px;
+}
+#dcInspector {
+  display: grid;
+  gap: 13px;
+}
+.dcPair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px;
+}
+#dcInspector label {
+  font-size: 13px;
+}
+#dcInspector select,
+#dcNumber {
+  background: #f4f8f7;
+  border: 1px solid #cadbd8;
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 8px;
+  width: 100%;
+  color: #164b42;
+  font-weight: 750;
+  display: block;
+  margin-top: 4px;
+}
+#dcInspector .row select,
+#dcNumber {
+  margin: 0;
+  width: auto;
+  max-width: 55%;
+}
+#dcNumber {
+  width: 44%;
+  text-align: right;
+}
+#dcToggle,
+#dcSwitches button {
+  background: #edf5f3;
+  border: 1px solid #cfe3df;
+  color: #1f675a;
+  width: 100%;
+}
+#dcSwitches:empty {
+  display: none;
+}
+#dcSwitches [aria-pressed="true"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: #139372;
+  border-radius: 50%;
+}
+.dcMeter {
+  background: #102b35;
+  padding: 14px 16px;
+  border-radius: 13px;
+  color: #d6e8e9;
+}
+.dcMeter .row {
+  font-size: 13px;
+  font-weight: 750;
+}
+#dcInspector .dcMeter select {
+  padding: 5px 7px;
+  border: 1px solid #46636a;
+  background: #203f49;
+  color: white;
+  font-size: 13px;
+}
+.dcMeter output {
+  display: block;
+  color: #82f3c5;
+  font:
+    600 30px/1.4 ui-monospace,
+    monospace;
+  margin: 5px 0 10px;
+}
+.dcMeter .dcPair {
+  grid-template-columns: 1fr 1fr;
+}
+.dcMeter .dcPair label:first-child {
+  color: #ff9eab;
+}
+.dc .bottom {
+  margin-bottom: 18px;
+}
+#dcData {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: white;
+  gap: 30px;
+  padding: 25px;
+  margin-bottom: 35px;
+}
+#dcData h3 {
+  margin: 9px 0 0;
+}
+#dcData table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+#dcData td,
+#dcData th {
+  text-align: right;
+  padding: 9px 6px;
+  border-bottom: 1px solid #ebefef;
+}
+#dcData th {
+  background: #edf6f3;
+  color: #246157;
+}
+#dcData td:first-child,
+#dcData th:first-child,
+#dcData td:nth-child(2),
+#dcData th:nth-child(2) {
+  text-align: left;
+}
+@media (max-width: 850px) {
+  .dc .work,
+  #dcData {
+    grid-template-columns: 100%;
+  }
+  .dc #view {
+    min-height: clamp(305px, 66vw, 440px);
+  }
+  .dc aside,
+  #dcData {
+    padding: 16px;
+  }
+  .dcRow {
+    gap: 10px;
+  }
+  .dcActions {
+    gap: 4px;
+  }
+  .dcActions button {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .dc .equation {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #dcData table {
+    font-size: 12px;
+  }
+  #dcData td,
+  #dcData th {
+    padding: 8px 3px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 440px) {
+  .dc .intro {
+    margin: 15px 0;
+  }
+  .dc #view {
+    min-height: 288px;
+  }
+  #dcNotice {
+    font-size: 13px;
+  }
+  #dcDiagram svg {
+    font-size: 22px;
+  }
+  .dcTabs button {
+    padding: 6px 10px;
+  }
+  .dc .player {
+    height: 52px;
+  }
+}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Prisma Physics · Interactive labs</title>
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="electronics.css" />
   </head>
   <body>
     <header>
@@ -17,7 +18,7 @@
           >Prisma<span>Physics</span></a
         >
         <button id="browse">
-          <i data-icon="grid"></i>Lab library <small id="total">25</small>
+          <i data-icon="grid"></i>Lab library <small id="total">31</small>
         </button>
       </nav>
     </header>
@@ -36,6 +37,21 @@
           </button>
         </div>
       </div>
+      <section id="dcTools" hidden aria-label="Circuit tools">
+        <div class="dcRow">
+          <div class="dcTabs">
+            <button id="diagramMode">Schematic</button
+            ><button id="boardMode">3D board</button>
+          </div>
+          <div class="dcActions">
+            <button id="wireDC">Wire</button><button id="undoDC">Undo</button
+            ><button id="redoDC">Redo</button>
+            <button id="blankDC">Blank</button><button id="saveDC">Save</button
+            ><button id="loadDC">Load</button>
+          </div>
+        </div>
+        <div id="dcNotice" role="status"></div>
+      </section>
       <section class="work">
         <div id="stage">
           <div id="view" aria-label="Interactive 3D scene" tabindex="0">
@@ -53,6 +69,7 @@
             </div>
             <div id="outcome" role="status" hidden></div>
             <div id="markers" aria-hidden="true"></div>
+            <div id="dcDiagram" hidden></div>
             <div id="legend"></div>
             <div id="hint">Drag to rotate · Scroll to zoom</div>
           </div>
@@ -83,10 +100,62 @@
         </div>
         <aside>
           <div class="row">
-            <h2><i data-icon="tune"></i>Parameters</h2>
+            <h2>
+              <i data-icon="tune"></i><span id="paramHeading">Parameters</span>
+            </h2>
             <button id="defaults">Reset</button>
           </div>
           <div id="params"></div>
+          <div id="dcInspector" hidden>
+            <div class="dcPair">
+              <label>Connection<select id="dcSlot"></select></label>
+              <label
+                >Component<select id="dcType">
+                  <option value="">Empty</option>
+                  <option value="W">Wire</option>
+                  <option value="R">Resistor</option>
+                  <option value="S">Switch</option>
+                  <option value="V">DC supply</option>
+                </select></label
+              >
+            </div>
+            <div id="dcValueField">
+              <label class="row"
+                ><span id="dcValueLabel">Resistance (Ω)</span
+                ><input id="dcNumber" type="number" step="any"
+              /></label>
+              <input
+                id="dcRange"
+                type="range"
+                aria-label="Adjust component value"
+              />
+            </div>
+            <button id="dcToggle"></button>
+            <div id="dcSwitches"></div>
+            <div class="dcMeter">
+              <div class="row">
+                <span>Multimeter</span
+                ><select id="dcMode" aria-label="Meter mode">
+                  <option value="V">Voltage</option>
+                  <option value="I">Current</option>
+                </select>
+              </div>
+              <output id="dcReading" aria-live="polite"></output>
+              <div class="dcPair" id="probes">
+                <label>Red (+)<select id="dcRed"></select></label
+                ><label>Black (−)<select id="dcBlack"></select></label>
+              </div>
+              <label id="ammeter"
+                >Measure branch<select id="dcBranch"></select
+              ></label>
+            </div>
+            <label class="row" id="dcFlowLabel"
+              >Flow<select id="dcFlow">
+                <option value="current">Conventional</option>
+                <option value="electron">Electrons</option>
+              </select></label
+            >
+          </div>
           <div class="equation">
             <div class="over">MODEL</div>
             <strong id="formula"></strong>
@@ -110,6 +179,42 @@
           </details>
         </section>
       </div>
+      <section id="dcData" hidden>
+        <div>
+          <h2>Branch readings</h2>
+          <p id="dcReference"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Path</th>
+                <th>Part</th>
+                <th>V</th>
+                <th>mA</th>
+                <th>mW</th>
+              </tr>
+            </thead>
+            <tbody id="dcRows"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="over">VIVA</div>
+          <h3 id="dcQuestion"></h3>
+          <details id="dcQuiz">
+            <summary>Show answer</summary>
+            <p id="dcAnswer"></p>
+          </details>
+          <p>
+            Ideal DC model. Wires and closed switches have zero resistance. The
+            meter does not load the circuit. Moving dots indicate direction
+            only.
+          </p>
+          <p>
+            The 3D board uses nine labeled terminals. Only the connections
+            between them conduct. Edit the schematic or use the connection menu
+            in either view.
+          </p>
+        </div>
+      </section>
     </main>
     <dialog id="library">
       <div class="row">
@@ -134,6 +239,9 @@
     <script src="labs/optics.js"></script>
     <script src="labs/bench.js"></script>
     <script src="examples.js"></script>
+    <script src="labs/dc.js"></script>
+    <script src="labs/electronics.js"></script>
+    <script src="circuit-ui.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
